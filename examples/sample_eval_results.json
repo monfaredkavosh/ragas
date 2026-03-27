@@ -1,0 +1,191 @@
+{
+  "report_id": "ragas_20250315_143022",
+  "timestamp": "2025-03-15T14:30:22.481Z",
+  "config": {
+    "evaluator": "ragas_v0.1.7",
+    "llm_judge": "gpt-4",
+    "embedding_model": "text-embedding-3-small",
+    "num_samples": 6
+  },
+  "aggregate_metrics": {
+    "faithfulness": {
+      "mean": 0.8467,
+      "std": 0.1123,
+      "min": 0.6500,
+      "max": 0.9800,
+      "threshold": 0.85,
+      "status": "WARN"
+    },
+    "answer_relevancy": {
+      "mean": 0.8783,
+      "std": 0.0654,
+      "min": 0.7600,
+      "max": 0.9500,
+      "threshold": 0.80,
+      "status": "PASS"
+    },
+    "context_precision": {
+      "mean": 0.7900,
+      "std": 0.1456,
+      "min": 0.4500,
+      "max": 0.9500,
+      "threshold": 0.75,
+      "status": "PASS"
+    },
+    "context_recall": {
+      "mean": 0.8350,
+      "std": 0.0987,
+      "min": 0.6800,
+      "max": 0.9600,
+      "threshold": 0.80,
+      "status": "PASS"
+    },
+    "overall_score": 0.8375
+  },
+  "per_sample_results": [
+    {
+      "sample_id": "rag_001",
+      "question": "What are the first-line treatments for stage IIIA non-small cell lung cancer?",
+      "faithfulness": 0.9200,
+      "answer_relevancy": 0.9500,
+      "context_precision": 0.9500,
+      "context_recall": 0.9600,
+      "mean_score": 0.9450,
+      "details": {
+        "faithfulness": {
+          "total_claims": 5,
+          "supported_claims": 5,
+          "unsupported_claims": [],
+          "reasoning": "All treatment recommendations are directly supported by the retrieved NCCN guidelines."
+        },
+        "answer_relevancy": {
+          "reasoning": "Answer directly addresses the treatment question with specific regimen recommendations."
+        },
+        "context_precision": {
+          "per_context_relevance": [0.95, 0.85, 0.30],
+          "reasoning": "First two contexts are highly relevant. Third context (nutrition) is tangential."
+        },
+        "context_recall": {
+          "total_gt_claims": 4,
+          "attributable_claims": 4,
+          "reasoning": "All ground truth claims can be attributed to retrieved context."
+        }
+      }
+    },
+    {
+      "sample_id": "rag_002",
+      "question": "When should metformin be held in patients with elevated creatinine?",
+      "faithfulness": 0.9800,
+      "answer_relevancy": 0.9200,
+      "context_precision": 0.8800,
+      "context_recall": 0.9200,
+      "mean_score": 0.9250,
+      "details": {
+        "faithfulness": {
+          "total_claims": 4,
+          "supported_claims": 4,
+          "unsupported_claims": [],
+          "reasoning": "All renal threshold values and metformin guidelines match the retrieved context."
+        },
+        "context_precision": {
+          "per_context_relevance": [0.92, 0.78, 0.85],
+          "reasoning": "All three contexts are relevant to the metformin/renal question."
+        }
+      }
+    },
+    {
+      "sample_id": "rag_003",
+      "question": "What is the appropriate monitoring for patients on carboplatin chemotherapy?",
+      "faithfulness": 0.8500,
+      "answer_relevancy": 0.8800,
+      "context_precision": 0.8200,
+      "context_recall": 0.8500,
+      "mean_score": 0.8500,
+      "details": {
+        "faithfulness": {
+          "total_claims": 6,
+          "supported_claims": 5,
+          "unsupported_claims": ["electrolyte monitoring recommendation not explicitly in context"],
+          "reasoning": "Most monitoring recommendations are supported. Electrolyte monitoring is clinically standard but not explicitly stated in retrieved context."
+        }
+      }
+    },
+    {
+      "sample_id": "rag_004",
+      "question": "What are the symptoms of chemotherapy-induced leukopenia?",
+      "faithfulness": 0.7800,
+      "answer_relevancy": 0.8600,
+      "context_precision": 0.8500,
+      "context_recall": 0.8300,
+      "mean_score": 0.8300,
+      "details": {
+        "faithfulness": {
+          "total_claims": 7,
+          "supported_claims": 5,
+          "unsupported_claims": [
+            "Sweet syndrome mention not in retrieved context",
+            "Specific infection types (UTI) not explicitly listed"
+          ],
+          "reasoning": "Core symptoms and neutropenic fever criteria are well-supported. Two claims extend beyond the retrieved context."
+        }
+      }
+    },
+    {
+      "sample_id": "rag_005",
+      "question": "How should blood glucose be managed in diabetic patients undergoing chemotherapy?",
+      "faithfulness": 0.9000,
+      "answer_relevancy": 0.9100,
+      "context_precision": 0.9000,
+      "context_recall": 0.9000,
+      "mean_score": 0.9025,
+      "details": {
+        "faithfulness": {
+          "total_claims": 6,
+          "supported_claims": 6,
+          "unsupported_claims": [],
+          "reasoning": "All diabetes management recommendations are directly supported by the three retrieved guideline contexts."
+        }
+      }
+    },
+    {
+      "sample_id": "rag_006",
+      "question": "What is the recommended ondansetron dosing for chemotherapy-induced nausea?",
+      "faithfulness": 0.6500,
+      "answer_relevancy": 0.7600,
+      "context_precision": 0.4500,
+      "context_recall": 0.6800,
+      "mean_score": 0.6350,
+      "details": {
+        "faithfulness": {
+          "total_claims": 4,
+          "supported_claims": 2,
+          "unsupported_claims": [
+            "Specific 8mg dosing not in retrieved context",
+            "Maximum daily dose of 24mg IV not in context"
+          ],
+          "reasoning": "Retrieved contexts are too general (nutrition, exercise). Specific dosing information came from model's training data, not context."
+        },
+        "context_precision": {
+          "per_context_relevance": [0.45, 0.15, 0.10],
+          "reasoning": "POOR RETRIEVAL: Only the first context is marginally relevant. Other two are entirely off-topic (nutrition, exercise)."
+        },
+        "context_recall": {
+          "total_gt_claims": 3,
+          "attributable_claims": 1,
+          "reasoning": "Ground truth dosing details are not present in the retrieved context. Retrieval failure."
+        }
+      },
+      "flags": ["RETRIEVAL_FAILURE", "LOW_FAITHFULNESS"]
+    }
+  ],
+  "diagnostic_summary": {
+    "overall_health": "GOOD_WITH_ISSUES",
+    "primary_issue": "Retrieval quality inconsistent — some queries return irrelevant contexts",
+    "recommendations": [
+      "Investigate retrieval for ondansetron dosing queries (rag_006) — chunks about nutrition and exercise are irrelevant",
+      "Consider adding drug-specific dosing documents to the knowledge base",
+      "Monitor faithfulness for queries where model has strong training priors (may override weak context)",
+      "Set up alerting for context_precision < 0.60 to catch retrieval failures early"
+    ]
+  }
+}

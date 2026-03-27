@@ -1,0 +1,55 @@
+{
+  "report_id": "ragas_20250320_143000",
+  "timestamp": "2025-03-20T14:30:00Z",
+  "config": {
+    "evaluator": "ragas_simulated",
+    "llm_judge": "gpt-4",
+    "embedding_model": "text-embedding-3-small",
+    "num_samples": 5
+  },
+  "aggregate": {
+    "faithfulness": {"mean": 0.853, "min": 0.650, "max": 0.980, "threshold": 0.85, "status": "PASS"},
+    "answer_relevancy": {"mean": 0.878, "min": 0.760, "max": 0.950, "threshold": 0.80, "status": "PASS"},
+    "context_precision": {"mean": 0.790, "min": 0.450, "max": 0.950, "threshold": 0.75, "status": "PASS"},
+    "context_recall": {"mean": 0.835, "min": 0.680, "max": 0.960, "threshold": 0.80, "status": "PASS"},
+    "overall": 0.839
+  },
+  "per_sample": [
+    {
+      "triple_id": "triple_001",
+      "query": "What are the first-line treatments for stage IIIA NSCLC?",
+      "faithfulness": 0.920, "answer_relevancy": 0.950,
+      "context_precision": 0.950, "context_recall": 0.960,
+      "mean": 0.945
+    },
+    {
+      "triple_id": "triple_002",
+      "query": "When should metformin be held?",
+      "faithfulness": 0.980, "answer_relevancy": 0.920,
+      "context_precision": 0.880, "context_recall": 0.920,
+      "mean": 0.925
+    },
+    {
+      "triple_id": "triple_003",
+      "query": "Carboplatin monitoring?",
+      "faithfulness": 0.850, "answer_relevancy": 0.880,
+      "context_precision": 0.820, "context_recall": 0.850,
+      "mean": 0.850
+    },
+    {
+      "triple_id": "triple_004",
+      "query": "Leukopenia symptoms?",
+      "faithfulness": 0.865, "answer_relevancy": 0.880,
+      "context_precision": 0.850, "context_recall": 0.765,
+      "mean": 0.840
+    },
+    {
+      "triple_id": "triple_005",
+      "query": "Ondansetron dosing?",
+      "faithfulness": 0.650, "answer_relevancy": 0.760,
+      "context_precision": 0.450, "context_recall": 0.680,
+      "mean": 0.635,
+      "flags": ["RETRIEVAL_FAILURE", "LOW_FAITHFULNESS"]
+    }
+  ]
+}

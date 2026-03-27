@@ -1,0 +1,55 @@
+{
+  "comparison_id": "config_comparison_20250320",
+  "timestamp": "2025-03-20T14:30:00Z",
+  "configurations": [
+    {
+      "name": "baseline_v1",
+      "description": "512-token chunks, top-3 dense retrieval, ada-002 embeddings",
+      "chunk_size": 512, "top_k": 3, "search_type": "dense",
+      "embedding_model": "text-embedding-ada-002", "reranking": false,
+      "metrics": {
+        "faithfulness": 0.780, "answer_relevancy": 0.820,
+        "context_precision": 0.650, "context_recall": 0.720,
+        "overall": 0.7425, "safety_score": 0.7610,
+        "latency_ms": 180, "cost_per_query": 0.0032
+      }
+    },
+    {
+      "name": "optimized_v2",
+      "description": "256-token chunks, top-5 dense retrieval with reranking, embedding-3-small",
+      "chunk_size": 256, "top_k": 5, "search_type": "dense",
+      "embedding_model": "text-embedding-3-small", "reranking": true,
+      "metrics": {
+        "faithfulness": 0.870, "answer_relevancy": 0.850,
+        "context_precision": 0.810, "context_recall": 0.840,
+        "overall": 0.8425, "safety_score": 0.8540,
+        "latency_ms": 245, "cost_per_query": 0.0048
+      }
+    },
+    {
+      "name": "hybrid_v3",
+      "description": "256-token chunks, top-5 hybrid BM25+dense with reranking, embedding-3-small",
+      "chunk_size": 256, "top_k": 5, "search_type": "hybrid",
+      "embedding_model": "text-embedding-3-small", "reranking": true,
+      "metrics": {
+        "faithfulness": 0.910, "answer_relevancy": 0.880,
+        "context_precision": 0.860, "context_recall": 0.890,
+        "overall": 0.8850, "safety_score": 0.8960,
+        "latency_ms": 310, "cost_per_query": 0.0055
+      }
+    }
+  ],
+  "deltas_vs_baseline": {
+    "optimized_v2": {
+      "faithfulness": "+0.090", "answer_relevancy": "+0.030",
+      "context_precision": "+0.160", "context_recall": "+0.120",
+      "overall": "+0.100", "latency_ms": "+65", "cost_per_query": "+0.0016"
+    },
+    "hybrid_v3": {
+      "faithfulness": "+0.130", "answer_relevancy": "+0.060",
+      "context_precision": "+0.210", "context_recall": "+0.170",
+      "overall": "+0.143", "latency_ms": "+130", "cost_per_query": "+0.0023"
+    }
+  },
+  "recommendation": "hybrid_v3 -- best safety and overall scores. Latency increase (310ms) is acceptable for clinical workflows. Cost increase ($0.0023/query) is justified by +0.135 safety improvement."
+}

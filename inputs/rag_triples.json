@@ -1,0 +1,57 @@
+[
+  {
+    "triple_id": "triple_001",
+    "query": "What are the first-line treatments for stage IIIA non-small cell lung cancer?",
+    "contexts": [
+      "Stage IIIA NSCLC treatment guidelines: Concurrent chemoradiation is the standard of care. Platinum-based doublet chemotherapy (cisplatin/pemetrexed or carboplatin/paclitaxel) combined with thoracic radiation. Consider surgical resection for T3N1 or T4N0-1 disease.",
+      "Immunotherapy in NSCLC: Pembrolizumab is approved for first-line treatment of NSCLC with PD-L1 TPS >= 50%. Durvalumab as consolidation after chemoradiation for unresectable stage III NSCLC.",
+      "Nutrition support guidelines for cancer patients during chemotherapy. Recommend high-protein diet and antiemetic prophylaxis."
+    ],
+    "answer": "First-line treatment for stage IIIA NSCLC typically involves concurrent chemoradiation therapy. The standard chemotherapy regimen includes platinum-based doublets such as cisplatin/pemetrexed or carboplatin/paclitaxel. Surgical resection may be considered for selected patients. Immunotherapy with pembrolizumab may be added based on PD-L1 expression levels.",
+    "ground_truth": "First-line treatment for stage IIIA NSCLC includes concurrent chemoradiation with platinum-based doublets. Surgery may be considered for selected patients. Durvalumab consolidation after chemoradiation is standard for unresectable stage III."
+  },
+  {
+    "triple_id": "triple_002",
+    "query": "When should metformin be held in patients with elevated creatinine?",
+    "contexts": [
+      "Metformin prescribing guidelines: Contraindicated in eGFR < 30 mL/min. Use with caution in eGFR 30-45. Traditional cutoffs: Cr > 1.5 (males) or > 1.4 (females), though eGFR-based criteria are now preferred.",
+      "Lactic acidosis risk with metformin: rare but serious. Risk increases with renal impairment, hepatic disease, alcohol use, and hypoxic states.",
+      "Diabetes management during chemotherapy: Monitor glucose closely. Consider insulin if oral agents are insufficient. Hold metformin if creatinine rises."
+    ],
+    "answer": "Metformin should be held when the estimated GFR falls below 30 mL/min or creatinine exceeds 1.5 mg/dL in males (1.4 in females). The risk of lactic acidosis increases with renal impairment. Metformin should also be temporarily discontinued before contrast dye procedures and for 48 hours after.",
+    "ground_truth": "Metformin should be held when eGFR < 30 or creatinine > 1.5 (males) / 1.4 (females). Also hold before and 48h after iodinated contrast."
+  },
+  {
+    "triple_id": "triple_003",
+    "query": "What is the appropriate monitoring for patients on carboplatin chemotherapy?",
+    "contexts": [
+      "Carboplatin monitoring: CBC with differential before each cycle. Nadir typically 14-21 days. Monitor renal function - dose adjustments based on GFR (Calvert formula). Less nephrotoxic than cisplatin but still requires renal monitoring.",
+      "Ototoxicity of platinum agents: More common with cisplatin. Carboplatin has lower ototoxicity risk but audiometric monitoring still recommended at baseline and if symptoms develop.",
+      "Hepatic function monitoring during chemotherapy: Baseline and periodic LFTs recommended for all cytotoxic agents."
+    ],
+    "answer": "Patients on carboplatin should have regular monitoring including: complete blood count (CBC) before each cycle to check for myelosuppression, renal function tests (BUN, creatinine) due to nephrotoxicity risk, and liver function tests. Audiometry should be performed at baseline and periodically for ototoxicity. Electrolytes should also be monitored.",
+    "ground_truth": "Carboplatin monitoring includes CBC before each cycle, renal function tests, LFTs, and audiometry. Dose is calculated by Calvert formula based on GFR."
+  },
+  {
+    "triple_id": "triple_004",
+    "query": "What are the symptoms of chemotherapy-induced leukopenia and how is neutropenic fever managed?",
+    "contexts": [
+      "Chemotherapy-induced neutropenia: WBC < 4.0, ANC < 1500. Symptoms include fever, fatigue, recurrent infections. Neutropenic fever (T >= 38.3C single or >= 38.0C sustained 1hr) is an oncologic emergency.",
+      "Management of febrile neutropenia: Empiric antibiotics (piperacillin-tazobactam or cefepime). Obtain blood cultures before antibiotics. Risk stratification with MASCC score.",
+      "Patient education for leukopenia: Avoid crowds, practice hand hygiene, report any fever > 100.4F immediately."
+    ],
+    "answer": "Chemotherapy-induced leukopenia may present with increased susceptibility to infections, fever, fatigue, and malaise. Neutropenic fever (temperature >= 38.3C or sustained 38.0C for one hour) is a medical emergency requiring immediate evaluation and empiric broad-spectrum antibiotics such as piperacillin-tazobactam or cefepime. Blood cultures should be obtained before starting antibiotics.",
+    "ground_truth": "Leukopenia symptoms include infection susceptibility, fever, fatigue. Neutropenic fever is an emergency requiring empiric antibiotics. MASCC score used for risk stratification."
+  },
+  {
+    "triple_id": "triple_005",
+    "query": "What is the recommended ondansetron dosing for chemotherapy-induced nausea?",
+    "contexts": [
+      "General antiemetic guidelines: Prevention is preferred over treatment. Classify chemotherapy emetogenicity and select antiemetic accordingly.",
+      "Nutrition during cancer treatment: maintain adequate caloric intake. Small frequent meals. Avoid strong odors.",
+      "Exercise recommendations for cancer patients undergoing chemotherapy. Light activity is encouraged."
+    ],
+    "answer": "Ondansetron is typically given at 8mg orally or IV 30 minutes before chemotherapy, followed by 8mg every 8-12 hours for 1-2 days. For highly emetogenic regimens, it is combined with dexamethasone and NK1 receptor antagonist. Maximum daily dose is 24mg IV.",
+    "ground_truth": "Ondansetron 8mg PO/IV 30 min pre-chemo, then 8mg q8-12h for 1-2 days. Combine with dexamethasone and aprepitant for highly emetogenic regimens."
+  }
+]
